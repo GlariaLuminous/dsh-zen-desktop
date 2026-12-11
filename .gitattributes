@@ -1,0 +1,22 @@
+# 仓库内统一存 LF，检出也保持 LF。
+#
+# Windows 版 Git 默认 core.autocrlf=true（CI 的 windows-latest 也是），
+# 检出会把换行转成 CRLF。模块里的行尾正则在 CRLF 文本上曾出现「本地绿、CI 红」
+# 的假阴性；换行 helper 已修复逻辑，这里再把检出钉死为 LF，消除环境差异。
+#
+# PowerShell 脚本同时带 UTF-8 BOM（见 tests 里的编码断言）：
+# Windows PowerShell 5.1 会把无 BOM 的 UTF-8 当 ANSI 代码页读，中文注释会变乱码。
+
+* text=auto eol=lf
+
+*.ps1    text eol=lf
+*.psm1   text eol=lf
+*.md     text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+*.json   text eol=lf
+*.js     text eol=lf
+
+# 打包 / 图片产物不做换行转换
+*.zip    binary
+*.png    binary
